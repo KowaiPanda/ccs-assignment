@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-roboto-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +22,25 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.btn-md5 {
+  background-color: #E74C3C;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.btn-sha {
+  background-color: #2ECC71;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.code-box {
+  background-color: #1E1E1E;
+  color: #00FFAE;
+  padding: 12px;
+  border-radius: 6px;
+  font-family: var(--font-roboto-mono);
+  word-wrap: break-word;
 }
