@@ -36,7 +36,7 @@ export default function BenchmarkRunner() {
   }, [customText]);
 
   const generateSamples = useCallback((sizes: number[] = defaultSizes) => {
-    const blobs = sizes.map((s) => new File([makeRandomBytes(s)], `sample_${s}.bin`));
+    const blobs = sizes.map((s) => new File([new Uint8Array(makeRandomBytes(s))], `sample_${s}.bin`));
     onFiles(blobs);
   }, [onFiles]);
 
@@ -441,7 +441,8 @@ function toBytes(value: number, unit: "B" | "KB" | "MB" | "GB"): number {
 }
 
 function makeRandomBytes(length: number): Uint8Array {
-  const out = new Uint8Array(length);
+  const buffer = new ArrayBuffer(length);
+  const out = new Uint8Array(buffer);
   const max = 65536; // Web Crypto limit per call
   for (let offset = 0; offset < out.length; offset += max) {
     const end = Math.min(offset + max, out.length);
@@ -454,7 +455,9 @@ function makeRandomBlobParts(total: number, chunkSize = 4 * 1024 * 1024): BlobPa
   const parts: BlobPart[] = [];
   for (let offset = 0; offset < total; offset += chunkSize) {
     const size = Math.min(chunkSize, total - offset);
-    parts.push(makeRandomBytes(size));
+    const bytes = makeRandomBytes(size);
+    // Ensure we always push an ArrayBuffer, not SharedArrayBuffer, as BlobPart
+    parts.push(new Uint8Array(bytes).buffer);
   }
   return parts;
 }
@@ -504,7 +507,3 @@ function escapeCsv(s: string): string {
   }
   return s;
 }
-
- 
-
-
